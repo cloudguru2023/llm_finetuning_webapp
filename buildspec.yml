@@ -6,12 +6,12 @@ phases:
       nodejs: 20
     commands:
       - echo Installing dependencies...
-      - cd React_App && npm ci --legacy-peer-deps
+      - npm ci --legacy-peer-deps --prefix React_App
 
   build:
     commands:
       - echo Building the React app...
-      - cd React_App && npm run build
+      - npm run build --prefix React_App
 
 artifacts:
   files:

@@ -6,15 +6,15 @@ phases:
       nodejs: 18
     commands:
       - echo Installing dependencies...
-      - cd llm_finetuning_webapp/React_App && npm ci --legacy-peer-deps
+      - cd React_App && npm ci --legacy-peer-deps
 
   build:
     commands:
       - echo Building the React app...
-      - cd llm_finetuning_webapp/React_App && npm run build
+      - cd React_App && npm run build
 
 artifacts:
   files:
     - '**/*'
-  base-directory: llm_finetuning_webapp/React_App/dist
+  base-directory: React_App/dist
   discard-paths: no

@@ -1,18 +1,680 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AI-powered customer support chatbot built on Azure OpenAI GPT-4o" />
-  <title>KrishNaik Sir Website Bot</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description"
+    content="AI-powered Marketing Co-Pilot for Brand ABC — next-gen strategy, SEO, A/B testing with futuristic design & real-time intelligence.">
+  <title>The Doux | AI Marketing Co-Pilot — Futuristic Strategy Engine</title>
+  <!-- Google Fonts: Exo 2 (futuristic) & Inter (clean) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Exo+2:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Three.js for futuristic 3D background + particles -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a1f;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* Canvas 3D background */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Main content overlay */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      backdrop-filter: blur(2px);
+    }
+
+    /* futuristic glassmorphic header */
+    .glass-header {
+      background: rgba(10, 10, 31, 0.65);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 2.4rem;
+      filter: drop-shadow(0 0 8px cyan);
+      animation: pulse-glow 2s infinite;
+    }
+
+    .logo-text {
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 800;
+      font-size: 1.7rem;
+      background: linear-gradient(135deg, #fff, #0ff, #f0f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-size: 0.75rem;
+      color: #88aaff;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #eef5ff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover {
+      color: #0ff;
+      text-shadow: 0 0 6px cyan;
+    }
+
+    .btn-neon {
+      background: linear-gradient(90deg, #ff00cc, #3333ff);
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: bold;
+      color: white;
+      font-family: 'Exo 2', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 12px rgba(51, 51, 255, 0.6);
+    }
+
+    .btn-neon:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #ff00cc, 0 0 15px #3333ff;
+    }
+
+    /* Hero section */
+    .hero {
+      max-width: 1300px;
+      margin: 4rem auto 2rem;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .hero-left {
+      flex: 1.2;
+      min-width: 280px;
+    }
+
+    .badge {
+      background: rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0ff;
+      border: 1px solid rgba(0, 255, 255, 0.6);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #ffffff, #aaffff, #ff99ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #ff66cc, #33ccff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: #cdd9ff;
+      margin: 1.5rem 0;
+      max-width: 550px;
+      line-height: 1.5;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .stat {
+      text-align: left;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      font-family: 'Exo 2', sans-serif;
+      color: #0ff;
+    }
+
+    .hero-right {
+      flex: 0.9;
+      background: rgba(15, 25, 45, 0.4);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 2rem;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transition: 0.3s;
+    }
+
+    .card-glow {
+      background: linear-gradient(145deg, rgba(30, 30, 60, 0.7), rgba(10, 10, 30, 0.8));
+      border-radius: 2rem;
+    }
+
+    /* interactive chat-like widget */
+    .ai-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .message {
+      background: rgba(0, 20, 40, 0.7);
+      padding: 1rem;
+      border-radius: 24px;
+      border-left: 4px solid #ff44ee;
+      font-size: 0.9rem;
+    }
+
+    .message.user {
+      border-left-color: #0ff;
+      background: rgba(0, 255, 255, 0.1);
+    }
+
+    /* Feature Grid */
+    .features {
+      max-width: 1300px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-family: 'Exo 2', sans-serif;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(120deg, #fff, #88aaff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: rgba(20, 25, 55, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: #ff66cc;
+      box-shadow: 0 0 30px rgba(255, 102, 204, 0.3);
+    }
+
+    .feature-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      color: #0ff;
+    }
+
+    .feature-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      font-family: 'Exo 2', sans-serif;
+    }
+
+    /* dynamic insight banner */
+    .insight-bar {
+      max-width: 1100px;
+      margin: 3rem auto;
+      background: linear-gradient(95deg, #ff1177, #3a0ca3);
+      border-radius: 60px;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 0 35px rgba(255, 17, 119, 0.5);
+    }
+
+    .insight-text {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .insight-text i {
+      margin-right: 12px;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      margin: 5rem 2rem;
+      padding: 3rem;
+      background: radial-gradient(circle at 30% 10%, rgba(0, 20, 60, 0.8), rgba(0, 0, 0, 0.6));
+      border-radius: 64px;
+      border: 1px solid cyan;
+    }
+
+    .btn-mega {
+      background: linear-gradient(90deg, #f0f, #0ff);
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 60px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(0, 255, 255, 0.2);
+      color: #99aacc;
+      font-size: 0.85rem;
+    }
+
+    @keyframes pulse-glow {
+      0% {
+        text-shadow: 0 0 0 cyan;
+        opacity: 0.9;
+      }
+
+      100% {
+        text-shadow: 0 0 12px cyan;
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 800px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .hero {
+        flex-direction: column;
+      }
+    }
+
+    /* animated gradient border */
+    .glow-border {
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
 </head>
 
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="app-container">
+    <header class="glass-header">
+      <div class="nav-container">
+        <div class="logo">
+          <div class="logo-icon">⚡🤖</div>
+          <div>
+            <div class="logo-text">BRAND ABC AI</div>
+            <div class="logo-sub">MARKETING CO-PILOT</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#">Strategy</a>
+          <a href="#">SEO Lab</a>
+          <a href="#">A/B Testing</a>
+          <a href="#">Analytics</a>
+          <button class="btn-neon" id="demoBtn">Launch Co-Pilot <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="badge"><i class="fas fa-brain"></i> GPT-4o powered · Next-Gen Personalization</div>
+        <h1>Hyper‑intelligent <span class="highlight">Marketing AI</span> for Brand ABC</h1>
+        <p class="hero-desc">Supercharge your lean team with AI-driven SEO, A/B testing & dynamic content
+          personalization — built for natural hair e‑commerce. 400+ SKUs, 4C to 3C, all in one futuristic cockpit.</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">+38%</div>
+            <div>Conv. Lift</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">2.3x</div>
+            <div>ROAS</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">12hrs</div>
+            <div>Content Gen</div>
+          </div>
+        </div>
+        <button class="btn-neon" id="ctaHeroBtn" style="padding: 0.8rem 2rem; font-size: 1rem;"><i
+            class="fas fa-chart-line"></i> Start Personalized Demo</button>
+      </div>
+      <div class="hero-right">
+        <div class="ai-preview">
+          <div class="message"><i class="fas fa-robot" style="color: #0ff;"></i> <strong>Co-Pilot
+              Insight</strong><br />"For 4C wash‑and‑go: emphasize flexible hold & hydration. Recent data shows 22%
+            higher AOV when descriptions mention 'no flakes'."</div>
+          <div class="message user"><i class="fas fa-user-astronaut"></i> <strong>Marketer</strong><br />"We need
+            SEO-optimized edge control copy targeting sensitive scalp. Generate variant A/B?"</div>
+          <div class="message"><i class="fas fa-microchip"></i> <strong>AI Strategy</strong><br />"Done. Variant A:
+            'Gentle edge control with aloe'. Variant B: 'Extreme hold, no irritation'. A/B test on 500 sessions →
+            projected +15% CTR."</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="insight-bar">
+      <span class="insight-text"><i class="fas fa-chart-simple"></i> REAL-TIME PERFORMANCE: </span>
+      <span id="liveMetric"><i class="fas fa-bolt"></i> Best-seller gel: +18% conversion (personalized desc)</span>
+      <span><i class="fas fa-magic"></i> AI dynamic rotation active</span>
+    </div>
+
+    <section class="features">
+      <h2 class="section-title">⚡ Marketing Intelligence Ecosystem ⚡</h2>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Hyper‑Personalization</h3>
+          <p>Segment by hair type (4C/3C), styling goals, weather, and past behavior. Real‑time dynamic content on
+            Shopify, Klaviyo & Ads.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+          <h3>AI SEO Dominator</h3>
+          <p>Long‑tail keyword optimization for "best gel for 4C wash‑and‑go", voice search, and duplicate‑proof meta
+            strategies.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-flask"></i></div>
+          <h3>Auto A/B Testing</h3>
+          <p>Multi‑armed bandit experiments, email subject line battle, full‑page variant testing — statistical
+            significance engine.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-arrows-spin"></i></div>
+          <h3>Omnichannel Orchestrator</h3>
+          <p>Unify Shopify, Klaviyo, Google Analytics, Meta ads. One click deploy personalization across SMS, on‑site,
+            and email flows.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-gantt"></i></div>
+          <h3>MLOps & Retraining</h3>
+          <p>Quarterly model fine‑tuning with top converting copy, performance rollback, and brand voice governance
+            (confident + culturally resonant).</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-road"></i></div>
+          <h3>4‑Phase Roadmap</h3>
+          <p>From bestseller description personalization → full‑site dynamic content → predictive LTV optimization.
+            Phased scaling for lean teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <div style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+      <div
+        style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; background: rgba(0, 0, 0, 0.4); border-radius: 2rem; padding: 2rem;">
+        <div style="flex:1; min-width: 200px;">
+          <h3 style="color:#0ff;"><i class="fas fa-microphone-alt"></i> Voice Search Ready</h3>
+          <p style="font-size:0.9rem;">"How to define 4C curls?" — AI generates conversational FAQ schema & natural
+            language Q&A.</p>
+        </div>
+        <div style="flex:1; min-width: 200px;">
+          <h3 style="color:#f6f;"><i class="fas fa-crown"></i> Cultural Resonance</h3>
+          <p style="font-size:0.9rem;">Celebrates natural texture, uses community terminology (wash‑and‑go, silk press,
+            laid edges).</p>
+        </div>
+        <div style="flex:1; min-width: 200px;">
+          <h3 style="color:#ff66cc;"><i class="fas fa-chart-simple"></i> Live Conversion Intelligence</h3>
+          <p style="font-size:0.9rem;">Track segment lifts, AI variant performance, & auto‑suggest winning copy updates.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <h2 style="font-family: 'Exo 2'; font-size: 2rem;">Ready to unleash AI Co‑Pilot?</h2>
+      <p style="margin: 1rem 0; font-size: 1.2rem;">Join the future of natural hair marketing — from 4C edge control to
+        silk press perfection.</p>
+      <button class="btn-mega" id="finalCtaBtn"><i class="fas fa-rocket"></i> Activate Full Personalization →</button>
+    </div>
+
+    <footer>
+      <p>⚡ Marketing AI Co-Pilot — Powered by Azure OpenAI GPT-4o • Real-time personalization engine • Black-owned
+        innovation</p>
+      <p style="margin-top: 8px;"><i class="fas fa-chart-line"></i> 2026 Futuristic Marketing Suite — Data‑driven,
+        culturally resonant, hyper‑scalable</p>
+    </footer>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // Setup canvas 3D futuristic background: rotating particle torus + neon wires
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x050510);
+    scene.fog = new THREE.FogExp2(0x050510, 0.002);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 2, 12);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: false });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    // Particle field
+    const particlesGeometry = new THREE.BufferGeometry();
+    const particlesCount = 2000;
+    const posArray = new Float32Array(particlesCount * 3);
+    for (let i = 0; i < particlesCount; i++) {
+      posArray[i * 3] = (Math.random() - 0.5) * 60;
+      posArray[i * 3 + 1] = (Math.random() - 0.5) * 40;
+      posArray[i * 3 + 2] = (Math.random() - 0.5) * 30 - 20;
+    }
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particlesMaterial = new THREE.PointsMaterial({
+      color: 0x33aaff,
+      size: 0.08,
+      transparent: true,
+      blending: THREE.AdditiveBlending
+    });
+    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+    scene.add(particlesMesh);
+
+    // Torus knot with neon glow
+    const knotGeo = new THREE.TorusKnotGeometry(1.2, 0.3, 200, 32, 3, 4);
+    const knotMat = new THREE.MeshStandardMaterial({ color: 0xff33cc, emissive: 0x441133, roughness: 0.3, metalness: 0.8 });
+    const knot = new THREE.Mesh(knotGeo, knotMat);
+    knot.position.set(2.5, 1, -3);
+    scene.add(knot);
+
+    const knot2Geo = new THREE.TorusGeometry(1.1, 0.12, 64, 200);
+    const knot2Mat = new THREE.MeshStandardMaterial({ color: 0x33ccff, emissive: 0x004466 });
+    const ring = new THREE.Mesh(knot2Geo, knot2Mat);
+    ring.position.set(-2, -1, -2);
+    scene.add(ring);
+
+    // floating glowing spheres
+    const sphereGeo = new THREE.SphereGeometry(0.2, 16, 16);
+    const glowMat = new THREE.MeshStandardMaterial({ color: 0xff66ff, emissive: 0xff44aa });
+    const orb = new THREE.Mesh(sphereGeo, glowMat);
+    orb.position.set(0, 2.5, -4);
+    scene.add(orb);
+
+    const orb2 = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({ color: 0x44ffff, emissive: 0x0088aa }));
+    orb2.position.set(-3, -1, -5);
+    scene.add(orb2);
+
+    // lights
+    const ambientLight = new THREE.AmbientLight(0x222222);
+    scene.add(ambientLight);
+    const pointLight = new THREE.PointLight(0xff44aa, 1);
+    pointLight.position.set(3, 4, 5);
+    scene.add(pointLight);
+    const pointLight2 = new THREE.PointLight(0x44aaff, 0.8);
+    pointLight2.position.set(-2, 3, 4);
+    scene.add(pointLight2);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
+    dirLight.position.set(1, 2, 1);
+    scene.add(dirLight);
+
+    // star trail
+    const starGeo = new THREE.BufferGeometry();
+    const starCount = 800;
+    const starPos = [];
+    for (let i = 0; i < starCount; i++) {
+      starPos.push((Math.random() - 0.5) * 200);
+      starPos.push((Math.random() - 0.5) * 100);
+      starPos.push((Math.random() - 0.5) * 80 - 30);
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(starPos), 3));
+    const starMat = new THREE.PointsMaterial({ color: 0xaaffff, size: 0.05, transparent: true, blending: THREE.AdditiveBlending });
+    const stars = new THREE.Points(starGeo, starMat);
+    scene.add(stars);
+
+    let time = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      time += 0.008;
+      knot.rotation.x = time * 0.5;
+      knot.rotation.y = time * 0.8;
+      ring.rotation.z = time * 0.4;
+      ring.rotation.x = time * 0.3;
+      orb.position.y = 2.5 + Math.sin(time * 2) * 0.2;
+      orb2.position.x = -3 + Math.sin(time * 1.2) * 0.3;
+      particlesMesh.rotation.y = time * 0.05;
+      stars.rotation.x = time * 0.02;
+      camera.position.x += (0 - camera.position.x) * 0.03;
+      camera.position.y += (1.5 - camera.position.y) * 0.03;
+      camera.lookAt(0, 0, -2);
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // interactive console alerts with wow
+    document.getElementById('demoBtn')?.addEventListener('click', () => {
+      alert("🚀 AI Co-Pilot Demo Activated! \n\nHyper-personalization engine online. Segmenting 4C & 3C audiences... Generating SEO-optimized edge copy. Ready to A/B test with 97% confidence.");
+    });
+    document.getElementById('ctaHeroBtn')?.addEventListener('click', () => {
+      alert("✨ Personalized Strategy Brief: \n\n📊 Top recommendation: Use dynamic on-site banners for 'anti-humidity' gel in Florida region → predicted +22% CVR. Run A/B test on product page with video testimonial.");
+    });
+    document.getElementById('finalCtaBtn')?.addEventListener('click', () => {
+      alert("🌟 Full Personalization Engine engaged! \n\nPhase 1: Bestseller descriptions tailored by hair goal.\nPhase 2: Email flows segmented by 4C/3C.\nPhase 3: Dynamic ad creative based on browsing.\nPhase 4: Real-time site optimization with MLOps.\n\nWelcome to the future of natural hair marketing.");
+    });
+
+    // live rotating metric (fun)
+    const metricSpan = document.getElementById('liveMetric');
+    const updates = [
+      "<i class='fas fa-bolt'></i> Best-seller gel: +18% conversion (personalized desc)",
+      "<i class='fas fa-chart-line'></i> Edge control A/B test: Variant B wins +24% CTR",
+      "<i class='fas fa-music'></i> 'Mousse Def' product page lift +31% AOV",
+      "<i class='fas fa-cloud-sun'></i> Humidity-targeted copy → 2.1x ROAS in South"
+    ];
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % updates.length;
+      if (metricSpan) metricSpan.innerHTML = updates[idx];
+    }, 4000);
+  </script>
 </body>
 
 </html>
